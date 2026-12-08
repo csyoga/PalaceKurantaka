@@ -890,3 +890,58 @@ leftmargin=32.25mm,rightmargin=32.25mm,footskip=0pt]{zwpagelayout}
 \begin{center}%
 \includegraphics[scale=0.03]{forprint/pushpika2.png}%
 \end{center}}
+
+\newsavebox{\colonebox} % put once in your preamble
+
+% #1 = column ratio (optional, default {0.55, 0.45})
+% #2 = left column content (image + names)
+% #3 = right column content (Sanskrit + translation)
+\NewDocumentCommand{\AsanaParacolPair}{O{0.55, 0.45} +m +m}{%
+  \columnratio{#1}%
+  \begin{paracol}{2}
+  \savebox{\colonebox}{%
+    \begin{minipage}[b]{\columnwidth}
+      #2
+    \end{minipage}%
+  }%
+  \usebox{\colonebox}
+  \switchcolumn
+  \vbox to \ht\colonebox{%
+    \vfill
+    #3
+    \vfill
+  }
+  \end{paracol}%
+}
+
+
+\newsavebox{\coltwobox}
+
+% #1 = column ratio (optional, default {0.45, 0.55})
+% #2 = left column content (description: Sanskrit + translation)
+% #3 = right column content (image + names)
+\NewDocumentCommand{\AsanaParacolPairRev}{O{0.45, 0.55} +m +m}{%
+  \columnratio{#1}%
+  \begin{paracol}{2}
+  \savebox{\coltwobox}{%
+    \begin{minipage}[b]{\dimexpr\textwidth-\columnwidth-\columnsep\relax}
+      #3
+    \end{minipage}%
+  }%
+  \vbox to \ht\coltwobox{%
+    \vfill
+    #2
+    \vfill
+  }
+  \switchcolumn
+  \usebox{\coltwobox}
+  \end{paracol}%
+}
+
+% #1 = width scale factor relative to \columnwidth (optional, default 1)
+% #2 = image path
+\newcommand{\insimgcolscale}[2][1]{%
+  \makebox[\columnwidth][c]{%
+    \fclrbox{\includegraphics[width=#1\columnwidth]{#2}}%
+  }%
+}
