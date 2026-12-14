@@ -208,6 +208,9 @@ leftmargin=32.25mm,rightmargin=32.25mm,footskip=0pt]{zwpagelayout}
                     \secdef\@chapter\@schapter}
 
 \newcommand{\late@tocka}{tocka} % Extension for Kannada ToC
+
+% Add extra vertical space (e.g., 6pt) above every section entry in the ToC
+\pretocmd{\l@section}{\addvspace{6pt}}{}{}
 \makeatother
 
 \newenvironment{sans}{\bgroup\selectlanguage{sanskrit}\setstretch{1.4}}{\par\egroup}
@@ -667,6 +670,8 @@ leftmargin=32.25mm,rightmargin=32.25mm,footskip=0pt]{zwpagelayout}
     \@starttoc{toc}
     \if@restonecol\twocolumn\fi
     }
+
+\renewcommand{\notesname}{Endnotes}
 
 \renewcommand{\@dotsep}{10000}
 \def\@makeenmark{$^{\theenmark}$}

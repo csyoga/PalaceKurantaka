@@ -30,6 +30,8 @@
 \input src/ack
 
 \newpage
+~
+\newpage
 
 \input src/editorial_note
 
@@ -80,19 +82,37 @@
 
 \newpage
 
+{% Start local scope for ToC
+  % Reduce text height by 6cm (e.g., if full page is 21cm, content area becomes 15cm)
+\addtolength{\topmargin}{0.9cm}%
+\changetext{-3cm}{}{}{}{}
+\begin{adjustwidth}{1.5cm}{1.5cm}
 \begin{eng}
 \addcontentsline{toc}{chapter}{List of Figures}
 \listoffigures  % Generates the List of Figures
 \end{eng}
+\end{adjustwidth}
+\par % 2. Force paragraph completion
+  \vfil % 3. Push remaining space to the bottom
+  \clearpage % 4. Force shipout of the final page INSIDE the scope
+}% Margins and text height automatically restore here
 
 \newpage
 
+{% Start local scope for ToC
+  % Reduce text height by 6cm (e.g., if full page is 21cm, content area becomes 15cm)
+~\addtolength{\topmargin}{0.9cm}%
+\changetext{-3cm}{}{}{}{}
+\begin{adjustwidth}{1.5cm}{1.5cm}
 \begin{eng}
 \addcontentsline{toc}{chapter}{List of Tables}
 \listoftables   % Generates the List of Tables
 \end{eng}
+\end{adjustwidth}
+\par % 2. Force paragraph completion
+  \vfill % 3. Push remaining space to the bottom
+}% Margins and text height automatically restore here
 
-\newpage
 
 \mainmatter
 
